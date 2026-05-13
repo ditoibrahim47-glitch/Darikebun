@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KebunKu - Segar, Terpercaya, dan Membumi</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --secondary: #F57C00;
+            --background: #F9FAFB;
+            --surface: #FFFFFF;
+            --text-primary: #1F2937;
+            --text-secondary: #4B5563;
+            --danger: #ef4444;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--background);
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Views --- */
+        .view,
+        .tab-content {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        .view.active,
+        .tab-content.active {
+            display: flex;
+        }
+
+        /* --- Components --- */
+        .card {
+            background-color: var(--surface);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            transition: opacity 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .input-group input {
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+        }
+
+        /* --- Login View --- */
+        #login-view {
+            padding: 32px 24px;
+            justify-content: center;
+            background-color: var(--surface);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .login-header p {
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        /* --- App Bar --- */
+        .app-bar {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--surface);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        .app-bar.seller-mode {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .app-bar.seller-mode h2,
+        .app-bar.seller-mode .material-icons-round {
+            color: white;
+        }
+
+        /* --- Bottom Navigation --- */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--surface);
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            bottom: 0;
+            margin-top: auto;
+            z-index: 20;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* --- Content Area --- */
+        .content-area {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .section-title {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        /* --- Product Grid --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-image {
+            height: 120px;
+            background-color: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .product-info {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .product-price {
+            font-size: 14px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .product-farmer {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* --- Search Bar --- */
+        .search-bar {
+            display: flex;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 8px 12px;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .search-bar .material-icons-round {
+            color: var(--text-secondary);
+        }
+
+        /* --- Cart Item --- */
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-img {
+            width: 60px;
+            height: 60px;
+            background: #e5e7eb;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-details {
+            flex: 1;
+        }
+
+        .cart-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .cart-price {
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .cart-qty {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* --- Badges & Stats --- */
+        .badge {
+            background-color: var(--secondary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            position: absolute;
+            top: -5px;
+            right: -10px;
+        }
+
+        .seller-stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background-color: var(--surface);
+            padding: 16px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Toast Alert */
+        #toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-size: 14px;
+            display: none;
+            z-index: 100;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- TOAST ALERT -->
+        <div id="toast">Produk ditambahkan ke keranjang</div>
+
+        <!-- 1. LOGIN VIEW -->
+        <div id="login-view" class="view active">
+            <div class="login-header">
+                <h1>KebunKu</h1>
+                <p>Segar, Terpercaya, dan Membumi</p>
+            </div>
+
+            <div class="card">
+                <div id="login-error"
+                    style="color: var(--danger); font-size: 14px; margin-bottom: 12px; display: none;">Username atau
+                    password salah!</div>
+
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="user">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="123">
+                </div>
+
+                <button class="btn btn-block" style="margin-top: 16px;" onclick="handleLogin()">Masuk</button>
+
+                <div style="margin-top: 24px; font-size: 12px; color: var(--text-secondary); text-align: center;">
+                    <p><strong>Akun Universal:</strong></p>
+                    <p>User: <b>user</b> | Pass: <b>123</b></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. BUYER SHELL VIEW (Contains Tabs & Bottom Nav) -->
+        <div id="buyer-shell-view" class="view">
+
+            <div class="app-bar" id="buyer-app-bar">
+                <div>
+                    <h2 id="buyer-app-bar-title" style="font-size: 20px; color: var(--primary);">Halo, Pengguna!</h2>
+                    <p id="buyer-app-bar-subtitle" style="font-size: 12px; color: var(--text-secondary);">Mau masak apa
+                        hari ini?</p>
+                </div>
+            </div>
+
+            <!-- HOME TAB -->
+            <div id="tab-home" class="tab-content content-area active">
+                <div class="card"
+                    style="background-color: var(--primary-light); color: white; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <h3 style="color: white;">Diskon Panen Raya!</h3>
+                        <p style="font-size: 12px; margin-top: 4px; opacity: 0.9;">Gunakan kode SEGAR20</p>
+                    </div>
+                    <span class="material-icons-round" style="font-size: 48px; opacity: 0.8;">local_florist</span>
+                </div>
+
+                <h3 class="section-title">Sayur Segar Hari Ini</h3>
+                <div class="product-grid" id="buyer-products-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- SEARCH TAB -->
+            <div id="tab-search" class="tab-content content-area">
+                <div class="search-bar">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" id="search-input" placeholder="Cari sayur, buah, atau nama petani..."
+                        onkeyup="handleSearch()">
+                </div>
+                <div class="product-grid" id="search-products-container">
+                    <!-- Injected by JS -->
+                </div>
+                <div id="search-empty"
+                    style="display:none; text-align:center; padding:40px 20px; color: var(--text-secondary);">
+                    <span class="material-icons-round" style="font-size: 48px; opacity: 0.5;">search_off</span>
+                    <p style="margin-top: 12px;">Produk tidak ditemukan</p>
+                </div>
+            </div>
+
+            <!-- CART TAB -->
+            <div id="tab-cart" class="tab-content content-area">
+                <div class="card" style="padding: 0;" id="cart-container">
+                    <!-- Cart items injected by JS -->
+                </div>
+
+                <div id="cart-empty" style="text-align:center; padding:40px 20px; color: var(--text-secondary);">
+                    <span class="material-icons-round" style="font-size: 48px; opacity: 0.5;">shopping_cart</span>
+                    <p style="margin-top: 12px;">Keranjang belanja masih kosong</p>
+                    <button class="btn btn-outline btn-sm" style="margin-top: 16px;"
+                        onclick="switchBuyerTab('home')">Mulai Belanja</button>
+                </div>
+
+                <div class="card" id="cart-summary" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span style="font-size: 14px;">Total Harga</span>
+                        <strong id="cart-total" style="color: var(--secondary);">Rp 0</strong>
+                    </div>
+                    <button class="btn btn-block">Checkout Sekarang</button>
+                </div>
+            </div>
+
+            <!-- PROFILE TAB -->
+            <div id="tab-profile" class="tab-content content-area">
+                <div class="card" style="text-align: center; padding: 24px;">
+                    <div
+                        style="width: 80px; height: 80px; background-color: var(--primary-light); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                        <span class="material-icons-round" style="font-size: 40px;">person</span>
+                    </div>
+                    <h3>Pengguna KebunKu</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary);">user@email.com</p>
+                </div>
+
+                <div class="card"
+                    style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;"
+                    onclick="switchToSeller()">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span class="material-icons-round" style="color: var(--primary);">storefront</span>
+                        <div>
+                            <h4 style="font-size: 16px;">Toko Saya</h4>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Kelola produk dan pesanan Anda</p>
+                        </div>
+                    </div>
+                    <span class="material-icons-round" style="color: #9CA3AF;">chevron_right</span>
+                </div>
+
+                <button class="btn btn-outline btn-block"
+                    style="margin-top: 24px; color: var(--danger); border-color: var(--danger);"
+                    onclick="logout()">Keluar Akun</button>
+            </div>
+
+            <!-- BUYER BOTTOM NAV -->
+            <div class="bottom-nav" id="buyer-bottom-nav">
+                <div class="nav-item active" onclick="switchBuyerTab('home')" data-tab="home">
+                    <span class="material-icons-round">home</span>
+                    <span>Beranda</span>
+                </div>
+                <div class="nav-item" onclick="switchBuyerTab('search')" data-tab="search">
+                    <span class="material-icons-round">search</span>
+                    <span>Cari</span>
+                </div>
+                <div class="nav-item" onclick="switchBuyerTab('cart')" data-tab="cart" style="position: relative;">
+                    <span class="material-icons-round">shopping_cart</span>
+                    <div id="cart-badge" class="badge" style="display: none;">0</div>
+                    <span>Keranjang</span>
+                </div>
+                <div class="nav-item" onclick="switchBuyerTab('profile')" data-tab="profile">
+                    <span class="material-icons-round">person</span>
+                    <span>Profil</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. SELLER (FARMER) DASHBOARD VIEW -->
+        <div id="seller-dashboard-view" class="view">
+            <div class="app-bar seller-mode">
+                <div>
+                    <h2 style="font-size: 20px;">Toko Anda</h2>
+                    <p style="font-size: 12px; opacity: 0.9;">Dashboard Petani</p>
+                </div>
+                <span class="material-icons-round" style="cursor: pointer;" onclick="switchToBuyer()"
+                    title="Kembali ke Pembeli">exit_to_app</span>
+            </div>
+
+            <div class="content-area">
+                <button class="btn btn-outline btn-sm btn-block"
+                    style="margin-bottom: 16px; border-color: #d1d5db; color: var(--text-secondary);"
+                    onclick="switchToBuyer()">
+                    &larr; Kembali ke Beranda Pembeli
+                </button>
+
+                <div class="seller-stat-grid">
+                    <div class="stat-card">
+                        <h3>0</h3>
+                        <p>Pesanan Baru</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Rp 0</h3>
+                        <p>Pendapatan</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h3 class="section-title" style="margin-bottom: 0;">Produk Anda</h3>
+                    <button class="btn btn-secondary btn-sm" style="display: flex; align-items: center; gap: 4px;">
+                        <span class="material-icons-round" style="font-size: 16px;">add</span> Tambah
+                    </button>
+                </div>
+
+                <div class="product-grid" id="seller-products-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- SELLER BOTTOM NAV -->
+            <div class="bottom-nav">
+                <div class="nav-item active" style="color: var(--primary);">
+                    <span class="material-icons-round">dashboard</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-icons-round">inventory_2</span>
+                    <span>Produk</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-icons-round">list_alt</span>
+                    <span>Pesanan</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Data ---
+        const products = [
+            { id: 1, name: "Bayam Organik", price: 5000, priceStr: "Rp 5.000", farmer: "KebunMakmur", icon: "eco" },
+            { id: 2, name: "Wortel Manis", price: 12000, priceStr: "Rp 12.000", farmer: "KebunMakmur", icon: "spa" },
+            { id: 3, name: "Tomat Ceri", price: 15000, priceStr: "Rp 15.000", farmer: "TaniJaya", icon: "lens" },
+            { id: 4, name: "Sawi Hijau", price: 4000, priceStr: "Rp 4.000", farmer: "TaniJaya", icon: "grass" },
+            { id: 5, name: "Bawang Merah", price: 25000, priceStr: "Rp 25.000", farmer: "BumiFarm", icon: "scatter_plot" },
+            { id: 6, name: "Cabai Rawit", price: 30000, priceStr: "Rp 30.000", farmer: "BumiFarm", icon: "whatshot" }
+        ];
+
+        let cart = [];
+
+        // --- View Management ---
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        function switchBuyerTab(tabId) {
+            // Update content visibility
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Update nav item highlighting
+            document.querySelectorAll('#buyer-bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector(`#buyer-bottom-nav .nav-item[data-tab="${tabId}"]`).classList.add('active');
+
+            // Update App Bar Text
+            const titleEl = document.getElementById('buyer-app-bar-title');
+            const subtitleEl = document.getElementById('buyer-app-bar-subtitle');
+
+            if (tabId === 'home') {
+                titleEl.innerText = 'Halo, Pengguna!';
+                subtitleEl.innerText = 'Mau masak apa hari ini?';
+            } else if (tabId === 'search') {
+                titleEl.innerText = 'Pencarian Produk';
+                subtitleEl.innerText = 'Temukan hasil panen terbaik';
+                // Render all products initially in search
+                renderProducts(products, 'search-products-container');
+            } else if (tabId === 'cart') {
+                titleEl.innerText = 'Keranjang Belanja';
+                subtitleEl.innerText = 'Cek kembali pesanan Anda';
+                renderCart();
+            } else if (tabId === 'profile') {
+                titleEl.innerText = 'Profil Pengguna';
+                subtitleEl.innerText = 'Pengaturan akun & toko';
+            }
+        }
+
+        function switchToSeller() {
+            switchView('seller-dashboard-view');
+            renderSellerProducts();
+        }
+
+        function switchToBuyer() {
+            switchView('buyer-shell-view');
+            switchBuyerTab('home');
+        }
+
+        // --- Logic ---
+        function handleLogin() {
+            const user = document.getElementById('username').value.toLowerCase();
+            const pass = document.getElementById('password').value;
+            const errorMsg = document.getElementById('login-error');
+
+            if (user === 'user' && pass === '123') {
+                errorMsg.style.display = 'none';
+                switchView('buyer-shell-view');
+                switchBuyerTab('home');
+                renderProducts(products, 'buyer-products-container');
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            cart = [];
+            updateCartBadge();
+            switchView('login');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                const existing = cart.find(item => item.id === productId);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ ...product, qty: 1 });
+                }
+                updateCartBadge();
+                showToast(`${product.name} dimasukkan keranjang`);
+            }
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            if (totalItems > 0) {
+                badge.innerText = totalItems;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-container');
+            const emptyState = document.getElementById('cart-empty');
+            const summary = document.getElementById('cart-summary');
+            const totalEl = document.getElementById('cart-total');
+
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                emptyState.style.display = 'block';
+                container.style.display = 'none';
+                summary.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            container.style.display = 'block';
+            summary.style.display = 'block';
+
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                totalPrice += (item.price * item.qty);
+                const html = `
+                    <div class="cart-item">
+                        <div class="cart-img">
+                            <span class="material-icons-round" style="color: #9CA3AF;">${item.icon}</span>
+                        </div>
+                        <div class="cart-details">
+                            <div class="cart-title">${item.name}</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);"><span class="material-icons-round" style="font-size: 11px;">storefront</span> ${item.farmer}</div>
+                            <div class="cart-price">${item.priceStr}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="cart-qty">Jumlah: <b>${item.qty}</b></div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+
+            totalEl.innerText = "Rp " + totalPrice.toLocaleString('id-ID');
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const emptyState = document.getElementById('search-empty');
+
+            const filtered = products.filter(p =>
+                p.name.toLowerCase().includes(query) ||
+                p.farmer.toLowerCase().includes(query)
+            );
+
+            if (filtered.length > 0) {
+                emptyState.style.display = 'none';
+                renderProducts(filtered, 'search-products-container');
+            } else {
+                document.getElementById('search-products-container').innerHTML = '';
+                emptyState.style.display = 'block';
+            }
+        }
+
+        function renderProducts(productList, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            productList.forEach(prod => {
+                const card = `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <span class="material-icons-round" style="font-size: 48px; color: #9CA3AF;">${prod.icon}</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">${prod.name}</div>
+                            <div class="product-price">${prod.priceStr}</div>
+                            <div class="product-farmer" style="margin-bottom: 8px;">
+                                <span class="material-icons-round" style="font-size: 14px;">storefront</span>
+                                ${prod.farmer}
+                            </div>
+                            <button class="btn btn-sm btn-outline" onclick="addToCart(${prod.id})">
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        function renderSellerProducts() {
+            const container = document.getElementById('seller-products-container');
+            container.innerHTML = '';
+
+            // Assume the user's store is KebunMakmur
+            const myProducts = products.filter(p => p.farmer === "KebunMakmur");
+
+            myProducts.forEach(prod => {
+                const card = `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <span class="material-icons-round" style="font-size: 48px; color: #9CA3AF;">${prod.icon}</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">${prod.name}</div>
+                            <div class="product-price">${prod.priceStr}</div>
+                            <div style="margin-top: 8px; display: flex; gap: 8px;">
+                                <button class="btn btn-outline btn-sm" style="flex: 1;">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+    </script>
+</body>
+
+</html>

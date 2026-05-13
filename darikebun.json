@@ -1,0 +1,148 @@
+{
+    "app_name": "PanenKu",
+    "version": "1.0.0",
+    "auth_flow": {
+        "initial_route": "/splash",
+        "screens": [
+            {
+                "route": "/splash",
+                "name": "Splash Screen",
+                "next": "/onboarding"
+            },
+            {
+                "route": "/onboarding",
+                "name": "Onboarding",
+                "next": "/login"
+            },
+            {
+                "route": "/login",
+                "name": "Login Screen",
+                "next": "/buyer/home"
+            },
+            {
+                "route": "/register",
+                "name": "Register Screen",
+                "next": "/login"
+            }
+        ]
+    },
+    "buyer_flow": {
+        "is_default": true,
+        "bottom_navigation": [
+            {
+                "tab": 1,
+                "route": "/buyer/home",
+                "name": "Beranda"
+            },
+            {
+                "tab": 2,
+                "route": "/buyer/search",
+                "name": "Pencarian"
+            },
+            {
+                "tab": 3,
+                "route": "/buyer/cart",
+                "name": "Keranjang"
+            },
+            {
+                "tab": 4,
+                "route": "/buyer/transactions",
+                "name": "Transaksi"
+            },
+            {
+                "tab": 5,
+                "route": "/buyer/profile",
+                "name": "Profil"
+            }
+        ],
+        "nested_screens": [
+            {
+                "route": "/buyer/product-detail",
+                "name": "Detail Produk",
+                "parent": "/buyer/home"
+            },
+            {
+                "route": "/buyer/checkout",
+                "name": "Checkout",
+                "parent": "/buyer/cart"
+            },
+            {
+                "route": "/buyer/payment",
+                "name": "Pembayaran",
+                "parent": "/buyer/checkout"
+            },
+            {
+                "route": "/buyer/order-tracking",
+                "name": "Lacak Pesanan",
+                "parent": "/buyer/transactions"
+            }
+        ]
+    },
+    "transition_flow": {
+        "trigger_from": "/buyer/profile",
+        "screens": [
+            {
+                "route": "/transition/register-farm",
+                "name": "Daftar Kebun",
+                "next": "/farmer/dashboard"
+            },
+            {
+                "route": "/transition/switch-to-farmer",
+                "name": "Switch ke Petani",
+                "action": "change_state"
+            },
+            {
+                "route": "/transition/switch-to-buyer",
+                "name": "Switch ke Pembeli",
+                "action": "change_state"
+            }
+        ]
+    },
+    "farmer_flow": {
+        "is_default": false,
+        "bottom_navigation": [
+            {
+                "tab": 1,
+                "route": "/farmer/dashboard",
+                "name": "Dashboard"
+            },
+            {
+                "tab": 2,
+                "route": "/farmer/products",
+                "name": "Produk"
+            },
+            {
+                "tab": 3,
+                "route": "/farmer/orders",
+                "name": "Pesanan"
+            },
+            {
+                "tab": 4,
+                "route": "/farmer/profile",
+                "name": "Profil Kebun"
+            }
+        ],
+        "nested_screens": [
+            {
+                "route": "/farmer/add-product",
+                "name": "Tambah Produk",
+                "parent": "/farmer/products"
+            },
+            {
+                "route": "/farmer/edit-product",
+                "name": "Edit Produk",
+                "parent": "/farmer/products"
+            },
+            {
+                "route": "/farmer/order-detail",
+                "name": "Detail Pesanan",
+                "parent": "/farmer/orders"
+            },
+            {
+                "route": "/farmer/withdraw",
+                "name": "Tarik Saldo",
+                "parent": "/farmer/dashboard"
+            }
+        ]
+    }
+}
